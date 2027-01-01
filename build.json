@@ -1,0 +1,17 @@
+{
+  "tag": "2.58.1-build.1",
+  "base": "2.58.1",
+  "digest": "bcae3f54cc73dc2a00e6548aead857e3d7145c268a7e168378ad3b99127884a4",
+  "seen": {
+    "patches/favorites-button-in-combat.patch": "f27032b39632f24695297c554c9d5e39c1ef8260a761a30dc27162dd0daa8ca6"
+  },
+  "left_out": {},
+  "fixes": {
+    "patches/favorites-button-in-combat.patch": {
+      "title": "Don't show the favorites button in combat",
+      "status": "",
+      "commit": "f27032b39632f24695297c554c9d5e39c1ef8260a761a30dc27162dd0daa8ca6"
+    }
+  },
+  "finished": {}
+}

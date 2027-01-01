@@ -1,0 +1,11 @@
+--- a/MountJournalEnhanced/UI/EnhancedToolbar.lua
++++ b/MountJournalEnhanced/UI/EnhancedToolbar.lua
+@@ -83,7 +83,7 @@
+ 
+     if MountJournal.SummonRandomFavoriteSpellFrame then
+         MountJournal.SummonRandomFavoriteSpellFrame.Label:SetShown(activeCount == 1 and MountJournal.SummonRandomFavoriteSpellFrame.Button:IsShown())
+-        if not BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES then
++        if not BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES and not InCombatLockdown() then
+             hooksecurefunc(MountJournal.SummonRandomFavoriteSpellFrame, "UpdateVisibility", function (self) self:Show() end)
+             MountJournal.SummonRandomFavoriteSpellFrame:Show()
+         end
