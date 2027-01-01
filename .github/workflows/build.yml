@@ -1,0 +1,27 @@
+# Mount Journal Enhanced with my fixes, as a release that instawow can install.
+# How it works: https://github.com/boktai1000/wow-addon-builds
+name: Build
+
+on:
+  schedule:
+    - cron: '37 */3 * * *' # GitHub starts it every few hours
+  push:
+    paths: [.github/workflows/build.yml, 'patches/**'] # saving this file or a patch starts a build
+  workflow_dispatch: # Actions > Build > Run workflow
+    inputs:
+      force:
+        description: Build even if nothing changed
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: boktai1000/wow-addon-builds/.github/workflows/build.yml@main
+    with:
+      source: exochron/MountJournalEnhanced
+      # My open pull requests go in on their own and stay in until an official release has them.
+      skip: '' # numbers of pull requests to leave out
+      also: '' # numbers of closed pull requests, or names of branches in my fork
+      force: ${{ inputs.force == true }}

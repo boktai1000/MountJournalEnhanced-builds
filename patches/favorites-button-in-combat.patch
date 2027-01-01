@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: boktai1000 <boktai1000@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 04:25:41 +0000
+Subject: [PATCH] Don't show the favorites button in combat
+
+Opening the Mounts page for the first time in a fight gave
+"blocked from using Frame:Show()". The PLAYER_REGEN_ENABLED handler
+shows the button after the fight. See issue #209.
+---
+ UI/EnhancedToolbar.lua | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/UI/EnhancedToolbar.lua b/UI/EnhancedToolbar.lua
+index 94363e6..302ef2b 100644
+--- a/UI/EnhancedToolbar.lua
++++ b/UI/EnhancedToolbar.lua
+@@ -83,7 +83,7 @@ renderToolbar = function()
+ 
+     if MountJournal.SummonRandomFavoriteSpellFrame then
+         MountJournal.SummonRandomFavoriteSpellFrame.Label:SetShown(activeCount == 1 and MountJournal.SummonRandomFavoriteSpellFrame.Button:IsShown())
+-        if not BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES then
++        if not BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES and not InCombatLockdown() then
+             hooksecurefunc(MountJournal.SummonRandomFavoriteSpellFrame, "UpdateVisibility", function (self) self:Show() end)
+             MountJournal.SummonRandomFavoriteSpellFrame:Show()
+         end
+-- 
+2.43.0
+
